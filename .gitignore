@@ -1,4 +1,5 @@
-﻿# Entorno virtual
+﻿@"
+# Entorno virtual
 venv/
 .env
 
@@ -6,10 +7,8 @@ venv/
 __pycache__/
 *.pyc
 
-# Editor / OS
+# VSCode
 .vscode/
-.DS_Store
-Thumbs.db
 
 # Datos y respuestas (NO subir)
 data/
@@ -18,3 +17,4 @@ respuestas_pgirs.xlsx
 
 # Logs
 *.log
+"@ | Set-Content -Path .\.gitignore -Encoding UTF8git status --short
