@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Error — PGIRS San Pedro</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}?v=1.0.0" />
+</head>
+<body>
+  <main class="wrap page-content">
+    <section class="card center">
+      <h1>Error al enviar</h1>
+      <p>{{ message }}</p>
+      {% if remote_status %}
+      <p>Estado remoto: {{ remote_status }}</p>
+      {% endif %}
+      <div style="margin-top:16px;">
+        <a href="/survey" class="btn btn-primary">Volver al formulario</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

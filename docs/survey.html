@@ -1,0 +1,476 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <meta name="description" content="PGIRS San Pedro — Encuesta de caracterización de residuos sólidos." />
+  <meta name="theme-color" content="#0f6b3e" />
+  <title>PGIRS San Pedro</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Poppins:wght@600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="static/css/styles.css?v=1761952259" />
+</head>
+<body class="">
+
+  <header class="site-header" role="banner" aria-label="Cabecera">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <img src="static/images/logo-alcaldia.png" alt="Logo PGIRS San Pedro" class="brand-logo" onerror="this.style.display='none'">
+        <div class="brand-text">
+          <strong>PGIRS San Pedro</strong>
+          <div class="brand-sub">Gestión integral de residuos sólidos</div>
+        </div>
+      </div>
+
+      <nav class="nav" role="navigation" aria-label="Navegación principal">
+        <a href="/survey" class="nav-link">Comunidad</a>
+        <a href="/funcionarios" class="nav-link">Funcionarios</a>
+      </nav>
+    </div>
+
+    <div class="progress" aria-hidden="true">
+      <div id="progressBar" class="progress-bar"><div id="progressFill" class="progress-fill" style="width:0%"></div></div>
+      <div id="progressText" class="progress-text">Inicio</div>
+    </div>
+  </header>
+
+  <main id="main-content" class="wrap page-content page-with-aside" role="main">
+    <aside class="toc" id="toc" role="complementary" aria-label="Tabla de contenidos">
+      <nav aria-label="Secciones">
+        <ul class="toc-placeholder">
+          <li class="toc-title">Secciones</li>
+          <li>Inicio</li>
+          <li>Cobertura y calidad</li>
+          <li>Separación</li>
+        </ul>
+      </nav>
+    </aside>
+
+    <section class="content-column">
+
+      <!-- SURVEY_V2_MARK: v2 2025-10-30 19:30 -->
+      <section class="form-hero">
+        <div class="hero-text">
+          <h2>Encuesta PGIRS – Comunidad</h2>
+          <p>La información recogida se usará exclusivamente para fines del PGIRS municipal. Tiempo estimado: 5–7 minutos.</p>
+        </div>
+      </section>
+
+      <!-- iframe fallback para usuarios sin JS -->
+      <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
+
+      <form id="surveyForm" method="post"
+            action="https://script.google.com/macros/s/AKfycbyYljJfTtObq3EsQZ7rmfGS0XwZqaBVgKg5xnjbWIEbLrVF99_ud6Us7OafjFb31WKf/exec"
+            class="pgirs-form" novalidate>
+        <input type="hidden" name="form_name" value="Survey">
+        <input type="hidden" name="_redirect" id="_redirect" value="">
+
+        <!-- 0. Consentimiento y datos básicos -->
+        <div class="form-section" id="sec-0">
+          <h3 class="section-title" data-chip="Inicio">Consentimiento y datos básicos</h3>
+
+          <div class="question-card">
+            <p>Autorizo el uso de esta información para análisis del PGIRS, de forma agregada y sin identificación personal.</p>
+            <label><input id="consent" type="checkbox" name="consent" value="Acepto" required> Acepto</label>
+            <small class="helper">Requerido para continuar</small>
+          </div>
+
+          <div class="grid-2">
+            <div class="question-card">
+              <div class="field-row">
+                <div class="label"><label for="barrio">Barrio/Vereda</label></div>
+                <div class="control">
+                  <input id="barrio" name="barrio" type="text" placeholder="Ej. Centro" required>
+                </div>
+              </div>
+            </div>
+
+            <div class="question-card">
+              <div class="field-row">
+                <div class="label"><label for="tipo_vivienda">Tipo de vivienda</label></div>
+                <div class="control">
+                  <select id="tipo_vivienda" name="tipo_vivienda" required>
+                    <option value="" disabled selected>Selecciona</option>
+                    <option>Casa</option>
+                    <option>Apartamento</option>
+                    <option>Rural disperso</option>
+                    <option>Otro</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="question-card">
+              <div class="field-row">
+                <div class="label"><label for="personas_hogar">Personas en el hogar</label></div>
+                <div class="control">
+                  <select id="personas_hogar" name="personas_hogar">
+                    <option value="" disabled selected>Selecciona</option>
+                    <option>1</option>
+                    <option>2-3</option>
+                    <option>4-5</option>
+                    <option>6 o más</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="question-card">
+              <label>¿Hay personas mayores, con discapacidad o niños pequeños en el hogar?</label>
+              <div class="grid-2">
+                <label><input type="radio" name="enfoque_dif" value="si"> Sí</label>
+                <label><input type="radio" name="enfoque_dif" value="no"> No</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Cobertura y calidad del servicio -->
+        <div class="form-section" id="sec-1">
+          <h3 class="section-title" data-chip="Servicio">1. Cobertura y calidad del servicio</h3>
+
+          <div class="grid-2">
+            <div class="question-card">
+              <div class="field-row">
+                <div class="label"><label for="franja">Franja horaria del carro</label></div>
+                <div class="control">
+                  <select id="franja" name="franja">
+                    <option value="" disabled selected>Selecciona</option>
+                    <option>Mañana</option>
+                    <option>Tarde</option>
+                    <option>Noche</option>
+                    <option>Varía</option>
+                    <option>No pasa</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="question-card">
+              <div class="field-row">
+                <div class="label"><label for="cumplimiento_programacion">¿Cumple la programación?</label></div>
+                <div class="control">
+                  <select id="cumplimiento_programacion" name="cumplimiento_programacion">
+                    <option value="" disabled selected>Selecciona</option>
+                    <option>Siempre</option>
+                    <option>Casi siempre</option>
+                    <option>A veces</option>
+                    <option>Rara vez</option>
+                    <option>Nunca</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="question-card">
+              <div class="field-row">
+                <div class="label"><label for="interrupciones">Interrupciones > 1 semana en el último año</label></div>
+                <div class="control">
+                  <select id="interrupciones" name="interrupciones">
+                    <option value="" disabled selected>Selecciona</option>
+                    <option>Ninguna</option>
+                    <option>1</option>
+                    <option>2-3</option>
+                    <option>Más de 3</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="question-card">
+              <div class="field-row">
+                <div class="label"><label for="limpieza_publica">Limpieza de parques y vías</label></div>
+                <div class="control">
+                  <select id="limpieza_publica" name="limpieza_publica">
+                    <option value="" disabled selected>Selecciona</option>
+                    <option>Excelente</option>
+                    <option>Buena</option>
+                    <option>Regular</option>
+                    <option>Mala</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="question-card">
+            <label for="punto_critico">¿Hay punto crítico cerca de tu vivienda? Describe ubicación y frecuencia</label>
+            <textarea id="punto_critico" name="punto_critico" placeholder="Calle, esquina, parque; frecuencia de acumulación..."></textarea>
+          </div>
+        </div>
+
+        <!-- 2. Separación en la fuente y hábitos -->
+        <div class="form-section" id="sec-2">
+          <h3 class="section-title" data-chip="Hábitos">2. Separación en la fuente y hábitos</h3>
+
+          <div class="grid-2">
+            <div class="question-card">
+              <label>¿Separa los residuos en casa?</label>
+              <div class="grid-2">
+                <label><input type="radio" name="separa" value="si" required> Sí</label>
+                <label><input type="radio" name="separa" value="no"> No</label>
+              </div>
+            </div>
+
+            <div class="question-card">
+              <div class="field-row">
+                <div class="label"><label for="recipientes">¿Cuántos recipientes usa?</label></div>
+                <div class="control">
+                  <select id="recipientes" name="recipientes">
+                    <option value="" disabled selected>Selecciona</option>
+                    <option>1</option>
+                    <option>2</option>
+                    <option>3 o más</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="question-card">
+            <div class="field-row">
+              <div class="label"><label for="codigo_colores">Código de colores</label></div>
+              <div class="control">
+                <select id="codigo_colores" name="codigo_colores">
+                  <option value="" disabled selected>Selecciona</option>
+                  <option>Sí y lo aplico</option>
+                  <option>Lo conozco pero no lo aplico</option>
+                  <option>No lo conozco</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="question-card">
+              <label>Materiales que separa</label>
+              <div class="grid-2">
+                <label><input type="checkbox" name="sep_papel" value="Papel/cartón"> Papel/cartón</label>
+                <label><input type="checkbox" name="sep_plastico" value="Plástico"> Plástico</label>
+                <label><input type="checkbox" name="sep_vidrio" value="Vidrio"> Vidrio</label>
+                <label><input type="checkbox" name="sep_metales" value="Metales"> Metales</label>
+                <label><input type="checkbox" name="sep_organicos" value="Orgánicos"> Orgánicos</label>
+              </div>
+            </div>
+
+            <div class="question-card">
+              <div class="field-row">
+                <div class="label"><label for="freq_reciclables">Frecuencia de salida de reciclables</label></div>
+                <div class="control">
+                  <select id="freq_reciclables" name="freq_reciclables">
+                    <option value="" disabled selected>Selecciona</option>
+                    <option>Cada salida</option>
+                    <option>1 vez por semana</option>
+                    <option>Quincenal</option>
+                    <option>Nunca</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="question-card">
+            <label>Principales barreras para separar (elige hasta 3)</label>
+            <div class="grid-2">
+              <label><input type="checkbox" name="bar_informacion" value="Falta de información"> Falta de información</label>
+              <label><input type="checkbox" name="bar_espacio" value="Falta de espacio"> Falta de espacio</label>
+              <label><input type="checkbox" name="bar_ruta_selectiva" value="No pasa ruta selectiva"> No pasa ruta selectiva</label>
+              <label><input type="checkbox" name="bar_interes" value="No me interesa"> No me interesa</label>
+              <label><input type="checkbox" name="bar_otros" value="Otros"> Otros</label>
+            </div>
+            <small class="helper">Consejo: limita a máximo 3 opciones para análisis.</small>
+          </div>
+        </div>
+
+        <!-- 3. Aprovechamiento y ruta selectiva -->
+        <div class="form-section" id="sec-3">
+          <h3 class="section-title" data-chip="Aprovechamiento">3. Aprovechamiento y ruta selectiva</h3>
+
+          <div class="grid-2">
+            <div class="question-card">
+              <div class="field-row">
+                <div class="label"><label for="ruta_selectiva">¿Pasa ruta selectiva por tu barrio?</label></div>
+                <div class="control">
+                  <select id="ruta_selectiva" name="ruta_selectiva">
+                    <option value="" disabled selected>Selecciona</option>
+                    <option>Sí regularmente</option>
+                    <option>A veces</option>
+                    <option>No</option>
+                    <option>No sé</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="question-card">
+              <label>¿Entregas reciclables a recicladores de oficio o ECA?</label>
+              <div class="grid-2">
+                <label><input type="radio" name="entrega_reciclables" value="si"> Sí</label>
+                <label><input type="radio" name="entrega_reciclables" value="no"> No</label>
+                <label><input type="radio" name="entrega_reciclables" value="a_veces"> A veces</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="question-card">
+            <label>¿Estarías dispuesto(a) a separar y entregar si hubiera recolección fija semanal?</label>
+            <div class="grid-2">
+              <label><input type="radio" name="dispuesto_separar" value="si"> Sí</label>
+              <label><input type="radio" name="dispuesto_separar" value="no"> No</label>
+              <label><input type="radio" name="dispuesto_separar" value="tal_vez"> Tal vez</label>
+            </div>
+            <div class="grid-2" style="margin-top:10px">
+              <label><input type="checkbox" name="cond_horario" value="Horario fijo"> Horario fijo</label>
+              <label><input type="checkbox" name="cond_bolsa" value="Bolsa/recipiente gratuito"> Bolsa/recipiente gratuito</label>
+              <label><input type="checkbox" name="cond_incentivo" value="Incentivo"> Incentivo</label>
+              <label><input type="checkbox" name="cond_certificado" value="Certificado"> Certificado</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Orgánicos y economía circular -->
+        <div class="form-section" id="sec-4">
+          <h3 class="section-title" data-chip="Orgánicos">4. Residuos orgánicos y economía circular</h3>
+
+          <div class="grid-2">
+            <div class="question-card">
+              <label>¿Genera residuos orgánicos de cocina/jardín?</label>
+              <div class="grid-2">
+                <label><input type="radio" name="gen_organicos" value="si"> Sí</label>
+                <label><input type="radio" name="gen_organicos" value="no"> No</label>
+              </div>
+            </div>
+
+            <div class="question-card">
+              <label>¿Composta o aprovecha los orgánicos?</label>
+              <div class="grid-2">
+                <label><input type="radio" name="composta" value="si"> Sí</label>
+                <label><input type="radio" name="composta" value="no"> No</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="question-card">
+            <label>¿Le interesaría un programa de compostaje?</label>
+            <div class="grid-2">
+              <label><input type="checkbox" name="comp_kit" value="Kit en casa"> Kit en casa</label>
+              <label><input type="checkbox" name="comp_punto" value="Punto comunitario"> Punto comunitario</label>
+              <label><input type="checkbox" name="comp_taller" value="Talleres"> Talleres</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Residuos especiales -->
+        <div class="form-section" id="sec-5">
+          <h3 class="section-title" data-chip="Especiales">5. Residuos especiales</h3>
+
+          <div class="question-card">
+            <label>¿Qué haces con pilas, medicamentos, RAEE, aceites usados?</label>
+            <div class="grid-2">
+              <label><input type="checkbox" name="esp_guardar" value="Los guardo hasta encontrar punto"> Los guardo hasta encontrar punto</label>
+              <label><input type="checkbox" name="esp_bota" value="Los boto en la basura"> Los boto en la basura</label>
+              <label><input type="checkbox" name="esp_no_genero" value="No genero"> No genero</label>
+              <label><input type="checkbox" name="esp_no_se" value="No sé qué hacer"> No sé qué hacer</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Comunicación y participación -->
+        <div class="form-section" id="sec-6">
+          <h3 class="section-title" data-chip="Comunicación">6. Comunicación y participación</h3>
+
+          <div class="grid-2">
+            <div class="question-card">
+              <div class="field-row">
+                <div class="label"><label for="canal_info">¿Por qué medio te informas?</label></div>
+                <div class="control">
+                  <select id="canal_info" name="canal_info">
+                    <option value="" disabled selected>Selecciona</option>
+                    <option>WhatsApp del barrio</option>
+                    <option>Redes sociales</option>
+                    <option>Página alcaldía</option>
+                    <option>Volantes/Carteles</option>
+                    <option>No recibo información</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="question-card">
+              <label>¿Recordaste alguna campaña en el último año?</label>
+              <div class="grid-2">
+                <label><input type="radio" name="recuerda_campana" value="si"> Sí</label>
+                <label><input type="radio" name="recuerda_campana" value="no"> No</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="question-card">
+              <label>¿Te unirías a un grupo de WhatsApp para avisos de rutas/cambios?</label>
+              <div class="grid-2">
+                <label><input type="radio" name="grupo_whatsapp" value="si"> Sí</label>
+                <label><input type="radio" name="grupo_whatsapp" value="no"> No</label>
+              </div>
+            </div>
+
+            <div class="question-card">
+              <label>¿Participarías en jornadas de limpieza barrial trimestrales?</label>
+              <div class="grid-2">
+                <label><input type="radio" name="jornadas_limpieza" value="si"> Sí</label>
+                <label><input type="radio" name="jornadas_limpieza" value="no"> No</label>
+                <label><input type="radio" name="jornadas_limpieza" value="tal_vez"> Tal vez</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="question-card">
+            <label>¿Aceptarías ser “líder PGIRS” del sector (recibir info y replicarla)?</label>
+            <div class="grid-2">
+              <label><input type="radio" name="lider_pgirs" value="si"> Sí</label>
+              <label><input type="radio" name="lider_pgirs" value="no"> No</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Observaciones finales -->
+        <div class="form-section" id="sec-7">
+          <h3 class="section-title" data-chip="Cierre">7. Observaciones finales</h3>
+          <div class="question-card">
+            <label for="observ">Comentarios o sugerencias</label>
+            <textarea id="observ" name="observ" placeholder="Escribe aquí tus comentarios..."></textarea>
+          </div>
+        </div>
+
+        <!-- Barra de acciones -->
+        <div class="action-bar">
+          <div class="wrap action-inner">
+            <div class="action-info">Gracias por tu tiempo. Revisa antes de enviar.</div>
+            <div class="action-buttons" style="display:flex; gap:10px; align-items:center;">
+              <button type="button" class="btn-secondary" onclick="window.scrollTo({top:0,behavior:'smooth'})">Subir al inicio</button>
+              <button type="submit" id="surveySubmitBtn" class="btn-primary lg">Enviar respuestas</button>
+            </div>
+          </div>
+        </div>
+      </form>
+
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="wrap footer-inner">
+      <span>© 2025 PGIRS San Pedro</span>
+      <span>Desarrollado con Flask</span>
+    </div>
+  </footer>
+
+  <script src="static/js/form-survey.js?v=1.0.0"></script>
+  <script src="static/js/app.js?v=1761952259"></script>
+</body>
+</html>

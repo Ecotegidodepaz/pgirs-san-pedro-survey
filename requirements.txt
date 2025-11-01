@@ -1,0 +1,5 @@
+Flask==3.0.3
+pandas>=1.4
+openpyxl>=3.0
+python-dotenv>=0.21
+requests>=2.28

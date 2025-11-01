@@ -1,0 +1,643 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <meta name="description" content="PGIRS San Pedro — Encuesta de caracterización de residuos sólidos." />
+  <meta name="theme-color" content="#0f6b3e" />
+  <title>PGIRS San Pedro — Funcionarios</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Poppins:wght@600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="static/css/styles.css?v=1761952259" />
+</head>
+<body class="theme-amber">
+
+  <header class="site-header" role="banner" aria-label="Cabecera">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <img src="static/images/logo-alcaldia.png" alt="Logo PGIRS San Pedro" class="brand-logo" onerror="this.style.display='none'">
+        <div class="brand-text">
+          <strong>PGIRS San Pedro</strong>
+          <div class="brand-sub">Gestión integral de residuos sólidos</div>
+        </div>
+      </div>
+
+      <nav class="nav" role="navigation" aria-label="Navegación principal">
+        <a href="survey.html" class="nav-link">Comunidad</a>
+        <a href="funcionarios.html" class="nav-link">Funcionarios</a>
+      </nav>
+    </div>
+
+    <div class="progress" aria-hidden="true">
+      <div id="progressBar" class="progress-bar"><div id="progressFill" class="progress-fill" style="width:0%"></div></div>
+      <div id="progressText" class="progress-text">Inicio</div>
+    </div>
+  </header>
+
+  <main id="main-content" class="wrap page-content page-with-aside" role="main">
+    <aside class="toc" id="toc" role="complementary" aria-label="Tabla de contenidos">
+      <nav aria-label="Secciones">
+        <ul class="toc-placeholder">
+          <li class="toc-title">Secciones</li>
+          <li>Inicio</li>
+          <li>Cobertura y calidad</li>
+          <li>Separación</li>
+        </ul>
+      </nav>
+    </aside>
+
+    <section class="content-column">
+
+      <section class="form-hero">
+        <div class="hero-text hero-funcionarios">
+          <h2>Encuesta Técnica PGIRS – Personal Operativo</h2>
+          <p>Información operativa y de gestión del prestador del servicio de aseo. Confidencial y de uso exclusivo para diagnóstico PGIRS 2025–2037.</p>
+        </div>
+      </section>
+
+      <!-- iframe oculto para fallback si JS está deshabilitado -->
+      <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
+
+      <form id="funcForm" method="post"
+        action="https://script.google.com/macros/s/AKfycbxnpQsD9e9A8C3fvxXmPkchFrqsmdxzGsW3sZSpq2MBKmHbh5_8Sa4zZypngQIwMwBN/exec"
+        target="hidden_iframe"
+        class="pgirs-form" novalidate>
+        <!-- Target sheet -->
+        <input type="hidden" name="form_name" value="funcionarios">
+
+        <!-- 1. Identificación -->
+        <div class="form-section" id="sec-identificacion">
+          <h3 class="section-title">1. Identificación del funcionario y área</h3>
+
+          <div class="grid-2">
+            <div class="question-card">
+              <div class="field-row">
+                <div class="label"><label for="nombre_func">Nombre completo</label></div>
+                <div class="control">
+                  <input id="nombre_func" name="nombre_func" type="text" placeholder="Nombre del funcionario" required>
+                  <small class="helper">Requerido</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="question-card">
+              <div class="field-row">
+                <div class="label"><label for="cargo">Cargo o función</label></div>
+                <div class="control">
+                  <select id="cargo" name="cargo" required>
+                    <option value="" disabled selected>Selecciona</option>
+                    <option>Director/Gerente</option>
+                    <option>Coordinador operativo</option>
+                    <option>Supervisor de ruta</option>
+                    <option>Conductor</option>
+                    <option>Operario de recolección</option>
+                    <option>Personal de barrido</option>
+                    <option>Técnico de mantenimiento</option>
+                    <option>Administrativo</option>
+                    <option>Otro</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="question-card">
+              <div class="field-row">
+                <div class="label"><label for="area">Área o dependencia</label></div>
+                <div class="control">
+                  <select id="area" name="area">
+                    <option value="" disabled selected>Selecciona</option>
+                    <option>Recolección y transporte</option>
+                    <option>Barrido y limpieza</option>
+                    <option>Aprovechamiento</option>
+                    <option>Disposición final</option>
+                    <option>Mantenimiento</option>
+                    <option>Administrativa/Financiera</option>
+                    <option>Atención al usuario</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="question-card">
+              <div class="field-row">
+                <div class="label"><label for="antiguedad">Antigüedad en el cargo</label></div>
+                <div class="control">
+                  <select id="antiguedad" name="antiguedad">
+                    <option value="" disabled selected>Selecciona</option>
+                    <option>&lt; 6 meses</option>
+                    <option>6 meses – 1 año</option>
+                    <option>1 – 3 años</option>
+                    <option>3 – 5 años</option>
+                    <option>&gt; 5 años</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="question-card">
+            <div class="field-row">
+              <div class="label"><label for="contacto_func">Email o teléfono de contacto (opcional)</label></div>
+              <div class="control">
+                <input id="contacto_func" name="contacto_func" type="text" placeholder="Para aclaraciones técnicas">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Cobertura y frecuencias -->
+        <div class="form-section" id="sec-cobertura">
+          <h3 class="section-title">2. Cobertura y frecuencias del servicio</h3>
+
+          <div class="grid-2">
+            <div class="question-card">
+              <div class="field-row">
+                <div class="label"><label for="cobertura_urbana">Cobertura urbana (%)</label></div>
+                <div class="control">
+                  <input id="cobertura_urbana" name="cobertura_urbana" type="number" min="0" max="100" step="0.1" placeholder="Ej. 98.5">
+                </div>
+              </div>
+            </div>
+
+            <div class="question-card">
+              <div class="field-row">
+                <div class="label"><label for="cobertura_rural">Cobertura rural (%)</label></div>
+                <div class="control">
+                  <input id="cobertura_rural" name="cobertura_rural" type="number" min="0" max="100" step="0.1" placeholder="Ej. 65.0">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="question-card">
+              <div class="field-row">
+                <div class="label"><label for="frecuencia_urbana">Frecuencia recolección urbana</label></div>
+                <div class="control">
+                  <select id="frecuencia_urbana" name="frecuencia_urbana">
+                    <option value="" disabled selected>Selecciona</option>
+                    <option>Diaria</option>
+                    <option>Interdiaria</option>
+                    <option>2 veces/semana</option>
+                    <option>Semanal</option>
+                    <option>Variable por sector</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="question-card">
+              <div class="field-row">
+                <div class="label"><label for="frecuencia_rural">Frecuencia recolección rural</label></div>
+                <div class="control">
+                  <select id="frecuencia_rural" name="frecuencia_rural">
+                    <option value="" disabled selected>Selecciona</option>
+                    <option>Semanal</option>
+                    <option>Quincenal</option>
+                    <option>Mensual</option>
+                    <option>No hay servicio</option>
+                    <option>Variable</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="question-card">
+            <div class="field-row">
+              <div class="label"><label for="rutas">Número de rutas activas</label></div>
+              <div class="control">
+                <input id="rutas" name="rutas" type="number" min="1" placeholder="Ej. 4">
+                <small class="helper">Total de rutas de recolección operando</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="question-card">
+            <label for="horarios">Horarios de recolección</label>
+            <textarea id="horarios" name="horarios" placeholder="Ej. Ruta 1: 6:00-10:00 AM, Ruta 2: 2:00-6:00 PM..."></textarea>
+          </div>
+        </div>
+
+        <!-- 3. Caracterización -->
+        <div class="form-section" id="sec-caracterizacion">
+          <h3 class="section-title">3. Caracterización de residuos recolectados</h3>
+
+          <div class="grid-2">
+            <div class="question-card">
+              <div class="field-row">
+                <div class="label"><label for="ton_mes">Toneladas recolectadas/mes (promedio)</label></div>
+                <div class="control">
+                  <input id="ton_mes" name="ton_mes" type="number" step="0.01" placeholder="Ej. 120.5">
+                </div>
+              </div>
+            </div>
+
+            <div class="question-card">
+              <div class="field-row">
+                <div class="label"><label for="ppc">Producción per cápita (kg/hab/día)</label></div>
+                <div class="control">
+                  <input id="ppc" name="ppc" type="number" step="0.001" placeholder="Ej. 0.45">
+                  <small class="helper">Si se ha calculado</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="question-card">
+            <label>Composición aproximada de residuos (%)</label>
+            <div class="grid-2">
+              <label>Orgánicos
+                <input name="comp_organicos" type="number" min="0" max="100" step="0.1" placeholder="%">
+              </label>
+              <label>Plásticos
+                <input name="comp_plasticos" type="number" min="0" max="100" step="0.1" placeholder="%">
+              </label>
+              <label>Papel/cartón
+                <input name="comp_papel" type="number" min="0" max="100" step="0.1" placeholder="%">
+              </label>
+              <label>Vidrio
+                <input name="comp_vidrio" type="number" min="0" max="100" step="0.1" placeholder="%">
+              </label>
+              <label>Metales
+                <input name="comp_metales" type="number" min="0" max="100" step="0.1" placeholder="%">
+              </label>
+              <label>Otros
+                <input name="comp_otros" type="number" min="0" max="100" step="0.1" placeholder="%">
+              </label>
+            </div>
+            <small class="helper">Basado en caracterizaciones previas o estimación operativa</small>
+          </div>
+
+          <div class="question-card">
+            <div class="field-row">
+              <div class="label"><label for="estudio_caracterizacion">¿Se ha realizado estudio de caracterización formal?</label></div>
+              <div class="control">
+                <select id="estudio_caracterizacion" name="estudio_caracterizacion">
+                  <option value="" disabled selected>Selecciona</option>
+                  <option>Sí, en los últimos 2 años</option>
+                  <option>Sí, hace más de 2 años</option>
+                  <option>No</option>
+                  <option>En proceso</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Equipamiento -->
+        <div class="form-section" id="sec-equipamiento">
+          <h3 class="section-title">4. Equipamiento y recursos operativos</h3>
+
+          <div class="grid-2">
+            <div class="question-card">
+              <div class="field-row">
+                <div class="label"><label for="vehiculos">Número de vehículos recolectores</label></div>
+                <div class="control">
+                  <input id="vehiculos" name="vehiculos" type="number" min="0" placeholder="Ej. 3">
+                </div>
+              </div>
+            </div>
+
+            <div class="question-card">
+              <div class="field-row">
+                <div class="label"><label for="tipo_vehiculos">Tipo de vehículos</label></div>
+                <div class="control">
+                  <select id="tipo_vehiculos" name="tipo_vehiculos" multiple size="4">
+                    <option>Compactador</option>
+                    <option>Volteo</option>
+                    <option>Estacas</option>
+                    <option>Motocarro</option>
+                  </select>
+                  <small class="helper">Mantén Ctrl para seleccionar varios</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="question-card">
+              <div class="field-row">
+                <div class="label"><label for="estado_vehiculos">Estado general de los vehículos</label></div>
+                <div class="control">
+                  <select id="estado_vehiculos" name="estado_vehiculos">
+                    <option value="" disabled selected>Selecciona</option>
+                    <option>Excelente</option>
+                    <option>Bueno</option>
+                    <option>Regular (requiere mantenimiento)</option>
+                    <option>Malo (requiere renovación)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="question-card">
+              <div class="field-row">
+                <div class="label"><label for="personal_operativo">Personal operativo total</label></div>
+                <div class="control">
+                  <input id="personal_operativo" name="personal_operativo" type="number" min="1" placeholder="Ej. 18">
+                  <small class="helper">Conductores + operarios + barrido</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="question-card">
+            <div class="field-row">
+              <div class="label"><label for="epp">¿El personal cuenta con EPP completo y adecuado?</label></div>
+              <div class="control">
+                <select id="epp" name="epp">
+                  <option value="" disabled selected>Selecciona</option>
+                  <option>Sí, siempre</option>
+                  <option>Parcialmente</option>
+                  <option>No</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="question-card">
+            <div class="field-row">
+              <div class="label"><label for="capacitacion">Frecuencia de capacitaciones al personal</label></div>
+              <div class="control">
+                <select id="capacitacion" name="capacitacion">
+                  <option value="" disabled selected>Selecciona</option>
+                  <option>Mensual</option>
+                  <option>Trimestral</option>
+                  <option>Semestral</option>
+                  <option>Anual</option>
+                  <option>Esporádica</option>
+                  <option>No se realizan</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Disposición y aprovechamiento -->
+        <div class="form-section" id="sec-disposicion">
+          <h3 class="section-title">5. Disposición final y aprovechamiento</h3>
+
+          <div class="grid-2">
+            <div class="question-card">
+              <div class="field-row">
+                <div class="label"><label for="sitio_disposicion">Sitio de disposición final</label></div>
+                <div class="control">
+                  <input id="sitio_disposicion" name="sitio_disposicion" type="text" placeholder="Nombre del relleno sanitario o sitio">
+                  <small class="helper">Incluir municipio si es regional</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="question-card">
+              <div class="field-row">
+                <div class="label"><label for="distancia_disposicion">Distancia al sitio (km)</label></div>
+                <div class="control">
+                  <input id="distancia_disposicion" name="distancia_disposicion" type="number" step="0.1" placeholder="Ej. 25.5">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="question-card">
+            <div class="field-row">
+              <div class="label"><label for="licencia_ambiental">¿El sitio cuenta con licencia ambiental vigente?</label></div>
+              <div class="control">
+                <select id="licencia_ambiental" name="licencia_ambiental">
+                  <option value="" disabled selected>Selecciona</option>
+                  <option>Sí</option>
+                  <option>No</option>
+                  <option>No sé</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="question-card">
+              <div class="field-row">
+                <div class="label"><label for="aprovechamiento_actual">¿Se realiza aprovechamiento de residuos?</label></div>
+                <div class="control">
+                  <select id="aprovechamiento_actual" name="aprovechamiento_actual">
+                    <option value="" disabled selected>Selecciona</option>
+                    <option>Sí, formal (ECA/recicladores organizados)</option>
+                    <option>Sí, informal</option>
+                    <option>No</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="question-card hidden-if-no" data-show-if="#aprovechamiento_actual:Sí, formal (ECA/recicladores organizados)">
+              <div class="field-row">
+                <div class="label"><label for="ton_aprovechadas">Toneladas aprovechadas/mes</label></div>
+                <div class="control">
+                  <input id="ton_aprovechadas" name="ton_aprovechadas" type="number" step="0.01" placeholder="Ej. 8.5">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="question-card">
+            <label for="materiales_aprovechados">Materiales aprovechados (marca todos)</label>
+            <div class="grid-2">
+              <label><input type="checkbox" name="aprov_papel" value="Papel/cartón"> Papel/cartón</label>
+              <label><input type="checkbox" name="aprov_plastico" value="Plástico"> Plásticos</label>
+              <label><input type="checkbox" name="aprov_vidrio" value="Vidrio"> Vidrio</label>
+              <label><input type="checkbox" name="aprov_metal" value="Metales"> Metales</label>
+              <label><input type="checkbox" name="aprov_organicos" value="Orgánicos"> Orgánicos (compostaje)</label>
+              <label><input type="checkbox" name="aprov_textil" value="Textiles"> Textiles</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Indicadores -->
+        <div class="form-section" id="sec-indicadores">
+          <h3 class="section-title">6. Indicadores de gestión y eficiencia</h3>
+
+          <div class="grid-2">
+            <div class="question-card">
+              <div class="field-row">
+                <div class="label"><label for="cumplimiento_rutas">Cumplimiento de rutas (%)</label></div>
+                <div class="control">
+                  <input id="cumplimiento_rutas" name="cumplimiento_rutas" type="number" min="0" max="100" step="0.1" placeholder="Ej. 95.0">
+                  <small class="helper">Porcentaje de rutas completadas según programación</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="question-card">
+              <div class="field-row">
+                <div class="label"><label for="quejas_mes">Quejas/reclamos promedio/mes</label></div>
+                <div class="control">
+                  <input id="quejas_mes" name="quejas_mes" type="number" min="0" placeholder="Ej. 12">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="question-card">
+              <div class="field-row">
+                <div class="label"><label for="tiempo_respuesta">Tiempo promedio de respuesta a quejas</label></div>
+                <div class="control">
+                  <select id="tiempo_respuesta" name="tiempo_respuesta">
+                    <option value="" disabled selected>Selecciona</option>
+                    <option>&lt; 24 horas</option>
+                    <option>1–3 días</option>
+                    <option>3–7 días</option>
+                    <option>&gt; 7 días</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="question-card">
+              <div class="field-row">
+                <div class="label"><label for="accidentes_ano">Accidentes laborales/año</label></div>
+                <div class="control">
+                  <input id="accidentes_ano" name="accidentes_ano" type="number" min="0" placeholder="Ej. 2">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="question-card">
+            <div class="field-row">
+              <div class="label"><label for="costos_ton">Costo operativo por tonelada (COP)</label></div>
+              <div class="control">
+                <input id="costos_ton" name="costos_ton" type="number" step="0.01" placeholder="Ej. 85000">
+                <small class="helper">Si se tiene calculado</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Problemáticas -->
+        <div class="form-section" id="sec-problemas-op">
+          <h3 class="section-title">7. Problemáticas operativas y técnicas</h3>
+
+          <div class="question-card">
+            <label>Principales dificultades operativas (marca todas)</label>
+            <div class="grid-2">
+              <label><input type="checkbox" name="prob_vehiculos" value="Vehículos insuficientes o en mal estado"> Vehículos insuficientes o en mal estado</label>
+              <label><input type="checkbox" name="prob_personal" value="Falta de personal"> Falta de personal</label>
+              <label><input type="checkbox" name="prob_vias" value="Vías en mal estado"> Vías en mal estado</label>
+              <label><input type="checkbox" name="prob_acceso" value="Dificultad de acceso (rural/topografía)"> Dificultad de acceso (rural/topografía)</label>
+              <label><input type="checkbox" name="prob_horarios" value="Incumplimiento de horarios"> Incumplimiento de horarios</label>
+              <label><input type="checkbox" name="prob_separacion" value="Baja separación en la fuente"> Baja separación en la fuente</label>
+              <label><input type="checkbox" name="prob_puntos" value="Puntos críticos de acumulación"> Puntos críticos de acumulación</label>
+              <label><input type="checkbox" name="prob_financiero" value="Limitaciones financieras"> Limitaciones financieras</label>
+            </div>
+          </div>
+
+          <div class="question-card">
+            <label for="puntos_criticos">Descripción de puntos críticos o zonas problemáticas</label>
+            <textarea id="puntos_criticos" name="puntos_criticos" placeholder="Ej. Vereda El Silencio: acceso solo en verano, acumulación en quebrada..."></textarea>
+          </div>
+
+          <div class="question-card">
+            <div class="field-row">
+              <div class="label"><label for="residuos_especiales_prob">¿Hay problemas con residuos especiales o peligrosos?</label></div>
+              <div class="control">
+                <select id="residuos_especiales_prob" name="residuos_especiales_prob">
+                  <option value="" disabled selected>Selecciona</option>
+                  <option>Sí, frecuentemente</option>
+                  <option>Ocasionalmente</option>
+                  <option>No</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="question-card hidden-if-no" data-show-if="#residuos_especiales_prob:Sí, frecuentemente">
+            <label for="tipo_especiales">Tipo de residuos especiales problemáticos</label>
+            <textarea id="tipo_especiales" name="tipo_especiales" placeholder="Ej. Escombros, llantas, colchones, RAEE, residuos hospitalarios..."></textarea>
+          </div>
+        </div>
+
+        <!-- 8. Propuestas -->
+        <div class="form-section" id="sec-mejoras-func">
+          <h3 class="section-title">8. Propuestas de mejora y necesidades</h3>
+
+          <div class="question-card">
+            <label>Necesidades prioritarias (marca hasta 3)</label>
+            <div class="grid-2">
+              <label><input type="checkbox" name="nec_vehiculos" value="Renovación/adquisición de vehículos"> Renovación/adquisición de vehículos</label>
+              <label><input type="checkbox" name="nec_personal" value="Contratación de personal"> Contratación de personal</label>
+              <label><input type="checkbox" name="nec_capacitacion" value="Capacitación técnica"> Capacitación técnica</label>
+              <label><input type="checkbox" name="nec_epp" value="EPP y dotación"> EPP y dotación</label>
+              <label><input type="checkbox" name="nec_infraestructura" value="Infraestructura (bodega, taller)"> Infraestructura (bodega, taller)</label>
+              <label><input type="checkbox" name="nec_tecnologia" value="Tecnología (GPS, software)"> Tecnología (GPS, software)</label>
+              <label><input type="checkbox" name="nec_aprovechamiento" value="Programa de aprovechamiento"> Programa de aprovechamiento</label>
+              <label><input type="checkbox" name="nec_educacion" value="Educación ambiental comunitaria"> Educación ambiental comunitaria</label>
+            </div>
+          </div>
+
+          <div class="question-card">
+            <div class="field-row">
+              <div class="label"><label for="propuestas_tecnicas">Propuestas técnicas de mejora</label></div>
+              <div class="control">
+                <textarea id="propuestas_tecnicas" name="propuestas_tecnicas" placeholder="Ej. Implementar ruta selectiva, optimizar frecuencias, crear estación de transferencia..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="question-card">
+            <div class="field-row">
+              <div class="label"><label for="inversion_estimada">Inversión estimada requerida (COP millones)</label></div>
+              <div class="control">
+                <input id="inversion_estimada" name="inversion_estimada" type="number" step="0.1" placeholder="Ej. 150">
+                <small class="helper">Estimación aproximada para mejoras prioritarias</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="question-card">
+            <label for="observaciones_func">Observaciones adicionales</label>
+            <textarea id="observaciones_func" name="observaciones_func" placeholder="Cualquier información relevante para el diagnóstico PGIRS..."></textarea>
+          </div>
+        </div>
+
+        <!-- Hidden consolidated fields (will be filled by JS before submit) -->
+        <input type="hidden" name="aprov_materiales" id="aprov_materiales" value="">
+        <input type="hidden" name="prob_dificultades" id="prob_dificultades" value="">
+        <input type="hidden" name="nec_prioritarias" id="nec_prioritarias" value="">
+        <input type="hidden" name="tipo_vehiculos_multi" id="tipo_vehiculos_multi" value="">
+
+        <div class="action-bar">
+          <div class="wrap action-inner">
+            <div class="action-info">
+              Revisa los campos requeridos antes de enviar. Usa el índice lateral para navegar.
+            </div>
+            <div class="action-buttons" style="display:flex; gap:10px; align-items:center;">
+              <button type="button" class="btn-secondary" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+                Subir al inicio
+              </button>
+              <button type="submit" id="submitBtn" class="btn-primary lg">Enviar encuesta técnica</button>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <!-- Inline script minimal: delega la lógica a static/js/form-funcionarios.js (abajo) -->
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="wrap footer-inner">
+      <span>© 2025 PGIRS San Pedro</span>
+      <span>Desarrollado con Flask</span>
+    </div>
+  </footer>
+
+  <!-- Incluimos el archivo JS específico del formulario -->
+  <script src="static/js/form-funcionarios.js?v=1.0.0"></script>
+  <!-- app.js (global) si lo necesitas sigue cargándose -->
+  <script src="static/js/app.js?v=1761952259"></script>
+</body>
+</html>
